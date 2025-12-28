@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  width: 280px;
+  padding: 10px;
+}
+
+input, select, button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  padding-left: 15px;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  margin-bottom: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.course button {
+  margin-top: 5px;
+  width: 70px;
+  font-size: 12px;
+}
+
+#buttonContainer {
+  display: flex;
+  gap: 10px; /* space between buttons */
+  margin-top: 5px;
+}
+
+#buttonContainer button {
+  flex: 1; /* optional: make them equal width */
+  font-size: 12px;
+  padding: 4px;
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "GPA Goal Tracker",
+  "description": "Track your GPA and progress toward a target GPA.",
+  "version": "1.0",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
