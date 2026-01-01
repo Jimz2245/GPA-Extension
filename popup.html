@@ -1,48 +1,77 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8" />
-  <title>GPA Tracker</title>
-  <link rel="stylesheet" href="popup.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>GPA Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="mainView">
+      <h2>GPA Tracker</h2>
+      <label>
+        Target GPA:
+        <input id="targetGpa" type="number" step="0.01" min="0" max="4" />
+      </label>
 
-  <h2>GPA Tracker</h2>
+      <hr />
+      
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Courses</h3>
+        <button id="showAddScreen" style="width: auto; padding: 5px 10px;">+ Add Course</button>
+      </div>
+      
+      <ul id="courseList"></ul>
+      <h3>Current GPA: <span id="gpa">0.00</span></h3>
+    </div>
 
-  <label>
-    Target GPA:
-    <input id="targetGpa" type="number" step="0.01" min="0" max="4" />
-  </label>
+    <div id="addView" style="display: none;">
+      <h2>Add New Course</h2>
+      <label>Course Name</label>
+      <input id="courseName" placeholder="e.g. Mathematics" />
+      
+      <label>Grade</label>
+      <select id="grade">
+        <option value="4.0">A</option>
+        <option value="3.7">A-</option>
+        <option value="3.3">B+</option>
+        <option value="3.0">B</option>
+        <option value="2.7">B-</option>
+        <option value="2.3">C+</option>
+        <option value="2.0">C</option>
+        <option value="1.0">D</option>
+        <option value="0.0">F</option>
+      </select>
 
-  <hr />
+      <label>Credits</label>
+      <input id="credits" type="number" min="1" placeholder="Credits" />
 
-  <h3>Add Course</h3>
+      <div id="buttonContainer">
+        <button id="addCourse" style="background-color: #4CAF50; color: white;">Save Course</button>
+        <button id="cancelAdd" style="background-color: #f44336; color: white;">Cancel</button>
+      </div>
+    </div>
 
-  <input id="courseName" placeholder="Course name" />
-  
-  <select id="grade">
-    <option value="4.0">A</option>
-    <option value="3.7">A-</option>
-    <option value="3.3">B+</option>
-    <option value="3.0">B</option>
-    <option value="2.7">B-</option>
-    <option value="2.3">C+</option>
-    <option value="2.0">C</option>
-    <option value="1.0">D</option>
-    <option value="0.0">F</option>
-  </select>
+    <div id="editForm" style="display: none; border: 2px solid #333; padding: 10px; margin-top: 10px; background: #eee;">
+      <h3>Edit Course</h3>
+      <input id="editName" />
+      <select id="editGrade">
+        <option value="4.0">A</option>
+        <option value="3.7">A-</option>
+        <option value="3.3">B+</option>
+        <option value="3.0">B</option>
+        <option value="2.7">B-</option>
+        <option value="2.3">C+</option>
+        <option value="2.0">C</option>
+        <option value="1.0">D</option>
+        <option value="0.0">F</option>
+      </select>
+      <input id="editCredits" type="number" />
+      <div id="buttonContainer">
+          <button id="saveEditBtn">Save</button>
+          <button id="cancelEditBtn">Cancel</button>
+      </div>
+    </div>
 
-  <input id="credits" type="number" min="1" placeholder="Credits" />
-
-  <button id="addCourse">Add</button>
-
-  <hr />
-
-  <h3>Courses</h3>
-  <ul id="courseList"></ul>
-
-  <h3>Current GPA: <span id="gpa">0.00</span></h3>
-
-  <script src="popup.js"></script>
-</body>
+    <script src="popup.js"></script>
+  </body>
 </html>
