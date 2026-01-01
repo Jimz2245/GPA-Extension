@@ -8,25 +8,19 @@
   <body>
     <div id="mainView">
       <h2>GPA Tracker</h2>
-      <label>
-        Target GPA:
-        <input id="targetGpa" type="number" step="0.01" min="0" max="4" />
-      </label>
-
       <hr />
-      
+      <h3>Current GPA: <span id="gpa">0.00</span></h3>
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <h3>Courses</h3>
         <button id="showAddScreen" style="width: auto; padding: 5px 10px;">+ Add Course</button>
       </div>
       
       <ul id="courseList"></ul>
-      <h3>Current GPA: <span id="gpa">0.00</span></h3>
     </div>
 
     <div id="addView" style="display: none;">
       <h2>Add New Course</h2>
-      <label>Course Name</label>
+      <label>Course Name</label>  
       <input id="courseName" placeholder="e.g. Mathematics" />
       
       <label>Grade</label>

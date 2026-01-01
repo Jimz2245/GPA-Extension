@@ -45,7 +45,7 @@ addCourseBtn.addEventListener("click", () => {
   const grade = parseFloat(gradeSelect.value);
   const credits = parseFloat(creditsInput.value);
 
-  if (name.trim() === "" || isNaN(credits) || credits <= 0) {
+  if (name.trim() === "" || isNaN(credits) || credits <= 0 || credits > 4) {
     alert("Please enter a course name and valid credits.");
     return;
   }
@@ -87,12 +87,15 @@ function renderCourses() {
     li.innerHTML = `
       <strong>${course.name}</strong>
       <span>Grade: ${course.grade} | Credits: ${course.credits}</span>
-      <button class="delete-btn" data-index="${index}">Delete</button>
+      <div id="buttonContainer">
+        <button class="delete-btn" data-index="${index}" style="background-color: #f44336; color: white;">Delete</button>
+        <button class="edit-btn" data-index="${index}">Edit</button>
+      </div>
     `;
     courseList.appendChild(li);
   });
 
-  // Add delete functionality
+  // Re-attach Delete functionality
   document.querySelectorAll(".delete-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
       const idx = e.target.getAttribute("data-index");
@@ -100,6 +103,30 @@ function renderCourses() {
       chrome.storage.local.set({ courses }, () => {
         renderCourses();
         calculateGpa();
+      });
+    });
+  });
+
+  // Re-attach Edit functionality
+  document.querySelectorAll(".edit-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      // 1. Get the index of the course we want to edit
+      const idx = e.target.getAttribute("data-index");
+      const course = courses[idx];  
+
+      // 2. Fill the "Add Course" form with the existing data
+      courseNameInput.value = course.name;
+      gradeSelect.value = course.grade;
+      creditsInput.value = course.credits;
+
+      // 3. Remove the old version of the course from the list
+      courses.splice(idx, 1);
+
+      // 4. Save the updated list, refresh UI, and switch to the add screen
+      chrome.storage.local.set({ courses }, () => {
+        renderCourses();
+        calculateGpa();
+        showAddView(); // Switch screens so the user can finish the edit
       });
     });
   });
